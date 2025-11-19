@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Total Bill Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background: #f4f7fa;
+        }
+        .container {
+            background: #fff;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: auto;
+        }
+        input[type="text"], button {
+            padding: 0.6rem;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+        .result {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            color: #2196f3;
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Total Bill Calculator</h2>
+        <form id="billForm">
+            <label for="prices">Enter prices (comma separated):</label>
+            <input type="text" id="prices" placeholder="e.g. 100,200,300">
+            <br>
+            <button type="submit">Calculate</button>
+        </form>
+        <div class="result" id="result"></div>
+    </div>
+    <script>
+        // Calculate total bill including 18% tax for each item
+        const calculateTotalBill = (...prices) => {
+            return prices.reduce((total, price) => total + price * 1.18, 0);
+        };
+
+        document.getElementById('billForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get prices from input, split by comma, and convert to numbers
+            const input = document.getElementById('prices').value;
+            const prices = input
+                .split(',')
+                .map(str => parseFloat(str.trim()))
+                .filter(num => !isNaN(num));
+
+            if (prices.length === 0) {
+                document.getElementById('result').textContent = "Please enter valid prices.";
+                return;
+            }
+
+            const total = calculateTotalBill(...prices);
+            
+            document.getElementById('result').textContent = `Total Bill (with 18% tax): ₹${total.toFixed(2)}`;
+        });
+    </script>
+</body>
+</html>

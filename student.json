@@ -1,0 +1,27 @@
+[
+    { "id":1,
+      "name": "krt",
+      "age": 22,
+      "gender": "Female",
+      "course": "Mca"
+    },
+    {"id":2,
+      "name": "Sahil",
+      "age": 21,
+      "gender": "Male",
+      "course": "Agri"
+    },
+    {"id":3,
+      "name": "Dhansfhree",
+      "age": 22,
+      "gender": "Female",
+      "course": "Electronics"
+    },
+    {"id":4,
+      "name": "Akshata",
+      "age": 22,
+      "gender": "Female",
+      "course": "Architect"
+    }
+  ]
+  

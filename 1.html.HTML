@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"dd content="width=device-width, initial-scale=1.0" />
+  <title>User Info Collector</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 40px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #2c3e50;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 220px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #userListContainer {
+      border: 1px solid #e0e0e0;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      min-height: 80px;
+    }
+
+    .user-entry {
+      background-color: #f5f8fa;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-left: 5px solid #007bff;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .user-entry:hover {
+      background-color: #eaf3fc;
+    }
+
+    .user-entry strong {
+      color: #333;
+    }
+
+    @media (max-width: 600px) {
+      form {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2> Information Form</h2>
+
+  <form id="userForm">
+    <input type="text" id="name" placeholder="Enter your name" required />
+    <input type="text" id="city" placeholder="Enter your city" required />
+    <button type="submit">Add User</button>
+  </form>
+
+  <div id="userListContainer">
+    <div id="userList"></div>
+  </div>
+
+  <script>
+    const users = [];
+
+    const form = document.getElementById('userForm');
+    const userListDiv = document.getElementById('userList');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      let nameInput = document.getElementById('name').value.trim();
+      let cityInput = document.getElementById('city').value.trim();
+
+      if (nameInput && cityInput) {
+        const user = {
+          name: nameInput,
+          city: cityInput
+        };
+
+        users.push(user);
+
+        document.getElementById('name').value = '';
+        document.getElementById('city').value = '';
+
+        displayUsers();
+      }
+    });
+
+    function displayUsers() {
+      userListDiv.innerHTML = '';
+
+      for (let i = 0; i < users.length; i++) {
+        const user = users[i];
+
+        const userDiv = document.createElement('div');
+        userDiv.className = 'user-entry';
+        userDiv.innerHTML = `
+          <strong>Name :</strong> ${user.name} <br />
+          <strong>City :</strong> ${user.city}
+        `;
+        userListDiv.appendChild(userDiv);
+      }
+    }
+  </script>
+
+</body>
+</html>
